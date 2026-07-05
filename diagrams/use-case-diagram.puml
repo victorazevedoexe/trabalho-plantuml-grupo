@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Participante
+actor Organizador
+actor Administrador
+
+rectangle "Sistema de Gestão de Eventos Acadêmicos" {
+  usecase "Cadastrar-se" as UC1
+  usecase "Fazer login" as UC2
+  usecase "Inscrever-se em evento" as UC3
+  usecase "Emitir certificado" as UC4
+  usecase "Avaliar evento" as UC5
+  usecase "Criar evento" as UC6
+  usecase "Editar evento" as UC7
+  usecase "Gerenciar inscrições" as UC8
+  usecase "Gerenciar usuários" as UC9
+  usecase "Gerenciar categorias de evento" as UC10
+}
+
+Participante --> UC1
+Participante --> UC2
+Participante --> UC3
+Participante --> UC4
+Participante --> UC5
+Organizador --> UC6
+Organizador --> UC7
+Organizador --> UC8
+Administrador --> UC9
+Administrador --> UC10
+UC3 .> UC2 : <<include>>
+@enduml

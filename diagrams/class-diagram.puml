@@ -1,0 +1,39 @@
+@startuml
+abstract class Usuario {
+  -id: int
+  -nome: string
+  -email: string
+  +login()
+}
+class Participante
+class Organizador
+class Administrador
+class Evento {
+  -id: int
+  -titulo: string
+  -dataInicio: date
+  -dataFim: date
+  -local: string
+  -capacidadeMax: int
+  +criar()
+  +editar()
+}
+class Inscricao {
+  -id: int
+  -dataInscricao: date
+  -status: string
+}
+class Certificado {
+  -id: int
+  -cargaHoraria: int
+  -dataEmissao: date
+}
+
+Usuario <|-- Participante
+Usuario <|-- Organizador
+Usuario <|-- Administrador
+Usuario "1" -- "*" Inscricao
+Evento "1" -- "*" Inscricao
+Inscricao "1" -- "0..1" Certificado
+Organizador "1" -- "*" Evento : cria
+@enduml
